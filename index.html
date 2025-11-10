@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frontend Словник </title>
+  <style>
+    :root {
+  --bg-from:#e8ffe5;
+  --bg-to:#c7f0d2;
+  --accent:#3b82f6;
+  --accent-soft:rgba(59,130,246,0.15);
+  --accent-strong:#2563eb;
+  --text:#020617;
+  --muted:#6b7280;
+  --pill-bg:#ffffff;
+  --pill-shadow:0 10px 25px rgba(15,23,42,0.18);
+  --border-soft:#e5e7eb;
+  font-family: system-ui,-apple-system,"SF Pro Text",sans-serif;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:32px 16px 40px;
+  background:linear-gradient(135deg,var(--bg-from),var(--bg-to));
+  color:var(--text);
+}
+
+/* головний блок */
+.app{
+  width:100%;
+  max-width:1100px;
+  background:transparent;
+}
+
+/* ===== Герой з реалістичним прапором ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* обгортка прапора + древко */
+.hero-flag-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* древко прапора */
+.flag-pole {
+  width: 5px;
+  height: 120px;
+  border-radius: 999px;
+  background: linear-gradient(180deg,#9ca3af,#4b5563);
+  box-shadow: 0 4px 10px rgba(15,23,42,0.3);
+}
+
+/* сам прапор */
+.hero-flag.simple {
+  width: 270px;
+  height: 120px;
+  border-radius: 4px;
+  position: relative;
+  background: linear-gradient(180deg, #1e40af 0%, #1e40af 50%, #facc15 50%, #facc15 100%);
+  box-shadow: 0 10px 24px rgba(15,23,42,0.35);
+  overflow: hidden;
+  transform-origin: left center;
+  animation: waveFlag 6s ease-in-out infinite alternate;
+}
+
+/* ефект тканини */
+.hero-flag.simple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -75deg,
+    rgba(255,255,255,0.08) 0px,
+    rgba(255,255,255,0.08) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+}
+
+/* блиск по діагоналі */
+.hero-flag.simple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.25), transparent 55%);
+  opacity: 0.9;
+}
+
+/* анімація "прапор колихається" */
+@keyframes waveFlag {
+  0% {
+    transform: perspective(600px) rotateY(0deg) rotateZ(0deg);
+    background-position: 0% 0%;
+  }
+  50% {
+    transform: perspective(600px) rotateY(-8deg) rotateZ(1deg);
+    background-position: 10% 6%;
+  }
+  100% {
+    transform: perspective(600px) rotateY(6deg) rotateZ(-1deg);
+    background-position: -10% -4%;
+  }
+}
+
+/* назва під прапором */
+.hero-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg,#1d4ed8,#facc15);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.6px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* слоган */
+.hero-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #4b5563;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* вкладки */
+.tabs{
+  display:inline-flex;
+  gap:8px;
+  margin-bottom:14px;
+}
+.tab{
+  border:none;
+  border-radius:999px;
+  padding:7px 16px;
+  font-size:13px;
+  background:rgba(255,255,255,0.8);
+  color:var(--muted);
+  box-shadow:0 4px 12px rgba(15,23,42,0.08);
+  border:1px solid rgba(148,163,184,0.35);
+  cursor:pointer;
+  transition:0.18s ease;
+}
+.tab:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(15,23,42,0.16);
+}
+.tab.active{
+  background:var(--accent);
+  color:#ffffff;
+  border-color:var(--accent-strong);
+}
+
+/* пошук */
+.search{
+  width:100%;
+  margin-bottom:18px;
+  padding:9px 14px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,0.5);
+  background:rgba(255,255,255,0.9);
+  font-size:14px;
+  color:var(--text);
+  box-shadow:0 6px 16px rgba(15,23,42,0.08);
+}
+.search::placeholder{
+  color:#9ca3af;
+}
+
+/* дві колонки: ліво — список, право — деталі */
+.layout{
+  display:grid;
+  gap:20px;
+}
+@media (min-width:820px){
+  .layout{
+    grid-template-columns: minmax(0,1.3fr) minmax(0,1.5fr);
+    align-items:flex-start;
+  }
+}
+
+/* панелі */
+.panel{
+  background:transparent;
+  border-radius:24px;
+}
+
+.section-title{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  color:var(--muted);
+  margin:0 0 8px;
+}
+
+/* список термінів зліва */
+
+.terms{
+  max-height:470px;
+  overflow:auto;
+  padding-right:4px;
+}
+
+/* групи (Ключові слова, Масиви...) */
+.group-title{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:#9ca3af;
+  margin:10px 0 6px;
+}
+
+/* одна “плюшка”-термін */
+.term{
+  background:var(--pill-bg);
+  border-radius:999px;
+  padding:10px 16px;
+  margin-bottom:8px;
+  border:1px solid var(--border-soft);
+  box-shadow:var(--pill-shadow);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  transition:transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s;
+}
+.term:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(15,23,42,0.22);
+}
+.term.active{
+  border-color:var(--accent-strong);
+  box-shadow:0 16px 34px rgba(37,99,235,0.35);
+}
+.term-name{
+  font-size:14px;
+  font-weight:600;
+}
+.term-desc{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* заглушка “нічого не знайдено” */
+.empty{
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:16px;
+}
+
+/* права панель деталей */
+
+#detailPlaceholder{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* сам “card” деталей */
+#detailContent{
+  background:var(--pill-bg);
+  border-radius:24px;
+  padding:16px 18px 14px;
+  border:1px solid var(--border-soft);
+  box-shadow:var(--pill-shadow);
+}
+
+/* заголовок деталі */
+.detail-name{
+  font-size:18px;
+  font-weight:700;
+  margin:0 0 4px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.detail-badge{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+}
+
+/* короткий опис */
+.detail-short{
+  font-size:14px;
+  margin:4px 0 10px;
+}
+
+/* підзаголовки в панелі деталей */
+.detail-section-title{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:#9ca3af;
+  margin:10px 0 4px;
+}
+
+/* текст-опис у блоках */
+.detail-text{
+  font-size:13px;
+  color:#4b5563;
+  margin:0 0 4px;
+}
+
+/* блок коду */
+.code-block {
+  background:linear-gradient(135deg, #f7fafc, #edf7f2);
+  color:#1f2937;
+  border-radius:12px;
+  padding:10px 12px;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size:13px;
+  white-space:pre-wrap;
+  margin:6px 0 10px;
+  border:1px solid rgba(180, 200, 180, 0.4);
+  box-shadow:0 6px 16px rgba(150, 170, 150, 0.3);
+  transition:all 0.25s ease;
+}
+
+.code-block:hover {
+  box-shadow:0 10px 24px rgba(100, 140, 100, 0.35);
+  transform:translateY(-1px);
+}
+
+/* скролбар */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{
+  background:rgba(148,163,184,0.9);
+  border-radius:999px;
+}
+::-webkit-scrollbar-track{
+  background:transparent;
+}
+/* анімація появи панелі деталей */
+#detailContent.detail-anim {
+  animation: popIn 0.22s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+  </style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="hero-flag-wrapper">
+    <div class="flag-pole"></div>
+    <div class="hero-flag simple"></div>
+  </div>
+
+  <h1 class="hero-title">Frontend Словник </h1>
+  <p class="hero-subtitle">Ukrainian Frontend Assistant</p>
+</header>
+
+  <div class="tabs">
+    <button class="tab active" data-cat="js">JavaScript</button>
+    <button class="tab" data-cat="html">HTML</button>
+    <button class="tab" data-cat="css">CSS</button>
+  </div>
+
+  <input id="search" class="search" placeholder="Пошук... (наприклад: const, flex, &lt;div&gt;)" />
+
+  <div class="layout">
+    <!-- список термінів -->
+    <section class="panel">
+      <h2 class="section-title" id="sectionTitle">JavaScript — основні блоки</h2>
+      <div id="terms" class="terms"></div>
+      <div id="empty" class="empty" style="display:none;">Нічого не знайдено 😕</div>
+    </section>
+
+    <!-- детальна інформація -->
+    <section class="panel">
+      <h2 class="section-title">Деталі терміна</h2>
+      <div id="detailPlaceholder" class="placeholder">
+        Обери слово зліва (наприклад <b>const</b>), щоб побачити повне пояснення та приклади.
+      </div>
+      <div id="detailContent" style="display:none;">
+        <div class="detail-name">
+          <span id="detailName"></span>
+          <span id="detailGroup" class="detail-badge"></span>
+        </div>
+        <p id="detailShort" class="detail-short"></p>
+
+        <div id="detailExtraWrap" style="display:none;">
+          <div class="detail-section-title">Що це таке</div>
+          <p id="detailExtra" class="detail-text"></p>
+        </div>
+
+        <div id="detailUsageWrap" style="display:none;">
+          <div class="detail-section-title">Як використовувати</div>
+          <p id="detailUsage" class="detail-text"></p>
+        </div>
+
+        <div id="detailExamplesWrap" style="display:none;">
+          <div class="detail-section-title">Приклади</div>
+          <div id="detailExamples"></div>
+        </div>
+
+        <div id="detailTipsWrap" style="display:none;">
+          <div class="detail-section-title">Поради</div>
+          <p id="detailTips" class="detail-text"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+const DICTIONARY = {
+  js: [
+    {
+      name:"let",
+      group:"Ключові слова",
+      short:"Створює змінну, яку можна змінювати.",
+      extra:"let використовують для змінних, значення яких буде змінюватися під час роботи програми.",
+      usage:"Добре підходить для лічильників у циклах, тимчасових змінних, значень, які перезаписуються.",
+      examples:[
+        "let age = 30;\nage = 31; // ✅ можна змінити значення",
+        "let total = 0;\ntotal = total + 10;\nconsole.log(total); // 10",
+        "for (let i = 0; i < 3; i++) {\n  console.log('Крок:', i);\n}"
+      ],
+      tips:"За замовчуванням частіше використовують const, а let — тільки коли значення реально треба міняти."
+    },
+    {
+      name:"const",
+      group:"Ключові слова",
+      short:"Створює змінну, посилання на яку не можна змінити.",
+      extra:"Підійде для значень, які не мають змінюватися: константи, посилання на обʼєкти, функції.",
+      usage:"Використовуй const завжди, коли немає потреби переприсвоювати змінну.",
+      examples:[
+        "const PI = 3.14159;\nconsole.log(PI);",
+        "const user = { name: 'Denis', age: 37 };\nuser.age = 38; // ✅ можна міняти властивості обʼєкта",
+        "const sum = (a, b) => a + b;\nconsole.log(sum(2, 3)); // 5"
+      ],
+      tips:"const забороняє переназначити змінну, але не блокує зміну полів у обʼєктах та елементах масивів."
+    },
+    {
+      name:"var",
+      group:"Ключові слова",
+      short:"Старий спосіб оголошення змінних (краще не використовувати у новому коді).",
+      extra:"Має дивну поведінку з областями видимості, тому нині його замінили let/const.",
+      usage:"Залишився тільки в старому коді; у своєму новому коді використовуй let/const.",
+      examples:[
+        "var x = 10;\nif (true) {\n  var x = 20; // та ж змінна!\n}\nconsole.log(x); // 20"
+      ],
+      tips:"Запамʼятай просте правило: var — ні, let/const — так."
+    },
+    {
+      name:"function",
+      group:"Ключові слова",
+      short:"Створює іменовану функцію.",
+      extra:"Функція — це блок коду, який можна викликати скільки завгодно разів із різними аргументами.",
+      usage:"Використовуй для логіки, яку треба повторювати або відокремити від іншого коду.",
+      examples:[
+        "function greet(name) {\n  console.log('Привіт, ' + name + '!');\n}\n\ngreet('Денис');",
+        "function sum(a, b) {\n  return a + b;\n}\n\nconst result = sum(5, 7); // 12"
+      ],
+      tips:"Сучасний JS часто використовує і стрілочні функції: const sum = (a, b) => a + b;"
+    },
+    {
+      name:"стрілочна функція (=>)",
+      group:"Ключові слова",
+      short:"Скорочений синтаксис для функцій.",
+      extra:"Запис const fn = (a, b) => a + b; часто коротший і зручніший за function.",
+      usage:"Добре заходить у колбеках (map, filter, forEach) та при оголошенні простих функцій.",
+      examples:[
+        "const sum = (a, b) => a + b;\nconsole.log(sum(2, 3)); // 5",
+        "const nums = [1,2,3];\nconst squared = nums.map(n => n * n);"
+      ],
+      tips:"У стрілочних функцій інша поведінка this; поки що достатньо знати синтаксис."
+    },
+    {
+      name:"return",
+      group:"Ключові слова",
+      short:"Повертає значення з функції й зупиняє її виконання.",
+      extra:"Після return код у функції більше не виконується. Функція повертає те, що вказано після return.",
+      usage:"Використовуй для повернення результату обчислень, булевих перевірок, об’єктів.",
+      examples:[
+        "function sum(a, b) {\n  return a + b;\n}\n\nconst x = sum(2, 3); // x = 5",
+        "function isAdult(age) {\n  if (age >= 18) {\n    return true;\n  }\n  return false;\n}"
+      ],
+      tips:"Якщо в функції немає return, вона неявно повертає undefined."
+    },
+    {
+      name:"if / else",
+      group:"Ключові слова",
+      short:"Умовний оператор: виконує код, якщо умова істинна.",
+      extra:"if перевіряє умову; else виконується, якщо умова хибна; else if додає додаткові перевірки.",
+      usage:"Логіка «якщо це… зроби так, інакше інакше» — найпоширеніший спосіб керування потоком коду.",
+      examples:[
+        "const age = 20;\n\nif (age >= 18) {\n  console.log('Доступ дозволено');\n} else {\n  console.log('Доступ заборонено');\n}",
+        "const hour = 14;\n\nif (hour < 12) {\n  console.log('Ранок');\n} else if (hour < 18) {\n  console.log('День');\n} else {\n  console.log('Вечір');\n}"
+      ],
+      tips:"Намагайся робити умови простими й читабельними, не вкладаючи забагато if’ів одне в одного."
+    },
+    {
+      name:"switch",
+      group:"Ключові слова",
+      short:"Альтернатива багатьом if/else, коли є багато варіантів.",
+      extra:"Порівнює вираз із різними значеннями (case) і виконує відповідний блок коду.",
+      usage:"Зручно, коли треба різна логіка для різних фіксованих значень (типу 'admin', 'user').",
+      examples:[
+        "const role = 'admin';\n\nswitch (role) {\n  case 'admin':\n    console.log('Панель адміністратора');\n    break;\n  case 'user':\n    console.log('Звичайний користувач');\n    break;\n  default:\n    console.log('Невідома роль');\n}"
+      ],
+      tips:"Не забувай про break, щоб не провалюватися в наступні case."
+    },
+    {
+      name:"for",
+      group:"Ключові слова",
+      short:"Цикл, який повторює дію певну кількість разів.",
+      extra:"Класичний цикл має лічильник (наприклад i), умову та крок зміни лічильника.",
+      usage:"Підходить для перебору масивів, повторення певної дії N разів.",
+      examples:[
+        "for (let i = 0; i < 3; i++) {\n  console.log('Крок:', i);\n}",
+        "const arr = [10, 20, 30];\n\nfor (let i = 0; i < arr.length; i++) {\n  console.log(arr[i]);\n}"
+      ],
+      tips:"Часто замінюється методами масиву (forEach, map, filter), але for все ще базовий і важливий."
+    },
+    {
+      name:"while",
+      group:"Ключові слова",
+      short:"Цикл, який працює, поки умова істинна.",
+      extra:"Перевіряє умову перед кожною ітерацією. Якщо умова false — цикл зупиняється.",
+      usage:"Використовується, коли невідомо наперед, скільки разів треба повторити дію.",
+      examples:[
+        "let i = 0;\nwhile (i < 3) {\n  console.log('i =', i);\n  i++;\n}"
+      ],
+      tips:"Слідкуй, щоб умова колись стала false, інакше буде нескінченний цикл."
+    },
+    {
+      name:"do...while",
+      group:"Ключові слова",
+      short:"Цикл, який виконує код хоча б один раз, а потім перевіряє умову.",
+      extra:"Відрізняється від while тим, що тіло виконується мінімум один раз.",
+      usage:"Коли треба хоча б один раз щось зробити, а потім вирішити, повторювати чи ні.",
+      examples:[
+        "let i = 0;\n\ndo {\n  console.log('i =', i);\n  i++;\n} while (i < 3);"
+      ],
+      tips:"Використовується рідше, ніж for/while, але знати про нього варто."
+    },
+    {
+      name:"break",
+      group:"Ключові слова",
+      short:"Перериває цикл або switch.",
+      extra:"Після break виконання циклу або switch припиняється повністю.",
+      usage:"Коли треба вийти з циклу достроково.",
+      examples:[
+        "for (let i = 0; i < 10; i++) {\n  if (i === 3) break;\n  console.log(i);\n}"
+      ],
+      tips:"Використовуй break обережно, щоб не заплутати логіку."
+    },
+    {
+      name:"continue",
+      group:"Ключові слова",
+      short:"Пропускає поточну ітерацію циклу й переходить до наступної.",
+      extra:"Код після continue в тілі циклу не виконується для поточного кроку.",
+      usage:"Коли треба пропустити деякі значення (наприклад, тільки парні/непарні).",
+      examples:[
+        "for (let i = 0; i < 5; i++) {\n  if (i === 2) continue;\n  console.log(i);\n}"
+      ],
+      tips:"Якщо continue багато, задумайся, чи не можна логіку переписати простіше."
+    },
+    {
+      name:"true / false",
+      group:"Ключові слова",
+      short:"Логічні значення (булеві): істина і хибність.",
+      extra:"Використовуються в умовах (if, while), порівняннях та перевірках.",
+      usage:"Добре підходять для прапорців (isReady, isAdmin, hasError).",
+      examples:[
+        "let isAdult = true;\nlet hasCar = false;",
+        "const age = 20;\nconst canDrive = age >= 18; // true або false"
+      ],
+      tips:"Памʼятай: вирази типу age >= 18 вже повертають true / false."
+    },
+    {
+      name:"null",
+      group:"Ключові слова",
+      short:"Спеціальне значення: «свідомо порожньо».",
+      extra:"Вказує, що змінна нічого не містить, але це зроблено навмисно.",
+      usage:"Корисно для «нема поки значення» або «очистити значення».",
+      examples:[
+        "let user = null; // користувач ще не завантажений",
+        "user = { name: 'Denis' }; // тепер є обʼєкт"
+      ],
+      tips:"На відміну від undefined, null зазвичай задається програмістом спеціально."
+    },
+    {
+      name:"undefined",
+      group:"Ключові слова",
+      short:"Змінна існує, але значення їй не присвоїли.",
+      extra:"Також повертається, коли функція нічого не повертає (немає return).",
+      usage:"Зазвичай це сигнал: «значення відсутнє або ще не встановлене».",
+      examples:[
+        "let x;\nconsole.log(x); // undefined",
+        "function test() {}\nconsole.log(test()); // undefined"
+      ],
+      tips:"Краще не присвоювати undefined вручну, а використовувати null для «порожнього» стану."
+    },
+    {
+      name:"typeof",
+      group:"Оператори",
+      short:"Повертає тип значення (\"number\", \"string\", \"boolean\"...).",
+      extra:"Корисний для перевірки типу змінної перед обробкою.",
+      usage:"Наприклад, щоб відрізнити число від рядка або об’єкт від масиву.",
+      examples:[
+        "typeof 42; // 'number'",
+        "typeof 'hello'; // 'string'",
+        "typeof true; // 'boolean'",
+        "typeof undefined; // 'undefined'"
+      ],
+      tips:"Для масивів краще використовувати Array.isArray()."
+    },
+    {
+      name:"===",
+      group:"Оператори",
+      short:"Строге порівняння: перевіряє і значення, і тип.",
+      extra:"Не робить автоматичні перетворення типів, як ==.",
+      usage:"Використовуй майже завжди замість ==.",
+      examples:[
+        "5 === 5; // true",
+        "5 === '5'; // false",
+        "0 === false; // false"
+      ],
+      tips:"Правило: користуйся ===, а про == можеш забути на початку."
+    },
+    {
+      name:"&& (логічне І)",
+      group:"Оператори",
+      short:"Повертає перше «хибне» значення або останнє.",
+      extra:"Умовно: якщо всі умови істинні — результат останній операнд.",
+      usage:"Часто використовують у if, а також для коротких перевірок перед викликом функцій.",
+      examples:[
+        "if (isLoggedIn && isAdmin) {\n  console.log('Панель адміна');\n}"
+      ],
+      tips:"Памʼятай, що && повертає не просто true/false, а саме один із операндів."
+    },
+    {
+      name:"|| (логічне АБО)",
+      group:"Оператори",
+      short:"Повертає перше «істинне» значення.",
+      extra:"Використовується як «значення за замовчуванням».",
+      usage:"Наприклад, показати ім’я, або, якщо його немає, текст «Гість».",
+      examples:[
+        "const name = '';\nconst displayName = name || 'Гість';"
+      ],
+      tips:"Так само як &&, повертає конкретне значення, а не просто true/false."
+    },
+    {
+      name:"тернарний оператор ?:",
+      group:"Оператори",
+      short:"Коротка форма if/else.",
+      extra:"Синтаксис: умова ? значенняЯкщоTrue : значенняЯкщоFalse.",
+      usage:"Коли треба обрати між двома значеннями в одному рядку.",
+      examples:[
+        "const age = 20;\nconst label = age >= 18 ? 'Дорослий' : 'Дитина';"
+      ],
+      tips:"Не зловживай — якщо логіка складна, краще звичайний if."
+    },
+
+    {
+      name:"console.log()",
+      group:"Вивід інформації",
+      short:"Виводить текст або значення у консоль.",
+      extra:"Головний інструмент для дебагу (перевірки, що робиться в коді).",
+      usage:"Використовуй, щоб бачити значення змінних, результатів функцій, роботу циклів.",
+      examples:[
+        "console.log('Привіт, світ!');",
+        "const a = 5;\nconst b = 7;\nconsole.log('Сума =', a + b);"
+      ],
+      tips:"Старайся не залишати зайві логи у продакшн-коді."
+    },
+    {
+      name:"alert()",
+      group:"Вивід інформації",
+      short:"Показує спливаюче вікно з повідомленням.",
+      extra:"Зупиняє виконання сценарію, поки користувач не натисне ОК.",
+      usage:"Підходить тільки для простих тестів або дрібних попереджень.",
+      examples:[
+        "alert('Привіт!');",
+        "const name = 'Denis';\nalert('Привіт, ' + name + '!');"
+      ],
+      tips:"У реальних проєктах краще використовувати свої модальні вікна."
+    },
+    {
+      name:"prompt()",
+      group:"Вивід інформації",
+      short:"Питає текст у користувача.",
+      extra:"Повертає рядок або null, якщо користувач скасував.",
+      usage:"Корисно для простих експериментів та навчальних прикладів.",
+      examples:[
+        "const name = prompt('Як тебе звати?');\nconsole.log('Користувач:', name);"
+      ],
+      tips:"Для серйозних форм використовують HTML-інпут і кнопки, а не prompt."
+    },
+
+    {
+      name:"Number()",
+      group:"Числа",
+      short:"Перетворює значення у число.",
+      extra:"Якщо не вдалося перетворити, результат — NaN.",
+      usage:"Коли отримуєш значення як текст (рядок) і хочеш число.",
+      examples:[
+        "Number('42'); // 42",
+        "Number('3.14'); // 3.14",
+        "Number('abc'); // NaN"
+      ],
+      tips:"Перевіряй результат через isNaN(), якщо не впевнений у вхідних даних."
+    },
+    {
+      name:"parseInt()",
+      group:"Числа",
+      short:"Перетворює текст у ціле число.",
+      extra:"Читає число з початку рядка до першого нецифрового символу.",
+      usage:"Коли є значення на кшталт '10px' і треба дістати 10.",
+      examples:[
+        "parseInt('10'); // 10",
+        "parseInt('10px'); // 10",
+        "parseInt('3.14'); // 3"
+      ],
+      tips:"Другий аргумент — система числення: parseInt('ff', 16) // 255."
+    },
+    {
+      name:"parseFloat()",
+      group:"Числа",
+      short:"Перетворює текст у дробове число.",
+      extra:"Підтримує дробову частину (3.14).",
+      usage:"Коли треба працювати з дробовими числами з рядка.",
+      examples:[
+        "parseFloat('3.14'); // 3.14",
+        "parseFloat('10.5px'); // 10.5"
+      ],
+      tips:"Якщо формат числа неочевидний, комбінуй з Number та перевірками."
+    },
+    {
+      name:"Math.random()",
+      group:"Числа",
+      short:"Повертає випадкове число від 0 до 1 (не включно 1).",
+      extra:"На основі random можна робити будь-які діапазони.",
+      usage:"Для простих ігор, випадкових подій, вибору випадкового елемента.",
+      examples:[
+        "const r = Math.random();",
+        "const from1To10 = Math.floor(Math.random() * 10) + 1;"
+      ],
+      tips:"Формула для діапазону [min, max]: Math.floor(Math.random() * (max - min + 1)) + min."
+    },
+
+    {
+      name:"String()",
+      group:"Рядки",
+      short:"Перетворює значення у текст (рядок).",
+      extra:"Підходить для перетворення чисел і булевих значень у текст.",
+      usage:"Коли треба показати число в інтерфейсі або склеїти текст.",
+      examples:[
+        "String(123); // '123'",
+        "String(true); // 'true'"
+      ],
+      tips:"Також працює трюк 123 + '' // '123'."
+    },
+    {
+      name:".length",
+      group:"Рядки",
+      short:"Довжина рядка.",
+      extra:"Кількість символів (включно з пробілами).",
+      usage:"Перевірка довжини пароля, логіну, тощо.",
+      examples:[
+        "const name = 'Denis';\nconsole.log(name.length); // 5"
+      ],
+      tips:"length також використовується для масивів, де означає кількість елементів."
+    },
+    {
+      name:".toUpperCase()",
+      group:"Рядки",
+      short:"Робить усі букви рядка великими.",
+      extra:"Не змінює оригінальний рядок, повертає новий.",
+      usage:"Для порівняння без регістру чи форматування.",
+      examples:[
+        "const txt = 'hello';\nconsole.log(txt.toUpperCase()); // 'HELLO'"
+      ],
+      tips:"Парна функція: toLowerCase()."
+    },
+    {
+      name:".includes()",
+      group:"Рядки",
+      short:"Перевіряє, чи містить рядок підрядок.",
+      extra:"Повертає true або false.",
+      usage:"Пошук, чи є слово у фразі.",
+      examples:[
+        "const text = 'JavaScript супер';\nconsole.log(text.includes('Script')); // true"
+      ],
+      tips:"Працює і для масивів: [1,2,3].includes(2) // true."
+    },
+
+    {
+      name:".push()",
+      group:"Масиви",
+      short:"Додає елемент у кінець масиву.",
+      extra:"Мутує (змінює) оригінальний масив.",
+      usage:"Формування списків динамічно.",
+      examples:[
+        "const arr = [1,2];\narr.push(3);\nconsole.log(arr); // [1,2,3]"
+      ],
+      tips:"Можна додавати кілька елементів за раз: arr.push(4,5)."
+    },
+    {
+      name:".filter()",
+      group:"Масиви",
+      short:"Створює новий масив із елементів, які пройшли умову.",
+      extra:"Оригінальний масив не змінюється.",
+      usage:"Фільтрація даних (тільки активні, тільки дорослі, тощо).",
+      examples:[
+        "const nums = [1,2,3,4,5];\nconst even = nums.filter(n => n % 2 === 0);\nconsole.log(even); // [2,4]"
+      ],
+      tips:"Усередині завжди має бути функція, що повертає true/false."
+    },
+    {
+      name:".map()",
+      group:"Масиви",
+      short:"Створює новий масив, перетворюючи кожен елемент.",
+      extra:"Оригінальний масив не змінюється.",
+      usage:"Перетворення списків (наприклад, взяти тільки імена користувачів).",
+      examples:[
+        "const nums = [1,2,3];\nconst squared = nums.map(n => n * n);\nconsole.log(squared); // [1,4,9]"
+      ],
+      tips:"map завжди повертає масив тієї ж довжини."
+    },
+    {
+      name:".forEach()",
+      group:"Масиви",
+      short:"Виконує функцію для кожного елемента масиву.",
+      extra:"Нічого не повертає (undefined), використовується для побічних ефектів (лог, зміна DOM).",
+      usage:"Коли треба просто пройтися по масиву та щось зробити з кожним елементом.",
+      examples:[
+        "const nums = [1,2,3];\nnums.forEach(n => console.log(n));"
+      ],
+      tips:"Якщо треба новий масив — краще map замість forEach."
+    },
+    {
+      name:"Array.isArray()",
+      group:"Масиви",
+      short:"Перевіряє, чи є значення масивом.",
+      extra:"typeof для масиву повертає 'object', тому використовують саме Array.isArray.",
+      usage:"Щоб відрізнити масив від звичайного обʼєкта.",
+      examples:[
+        "Array.isArray([1,2,3]); // true",
+        "Array.isArray({}); // false"
+      ],
+      tips:"Дуже корисно в функціях, які можуть приймати різні типи."
+    },
+
+    {
+      name:"setTimeout()",
+      group:"Таймери",
+      short:"Виконує функцію один раз через заданий час (мс).",
+      extra:"Повертає id таймера, який можна зупинити через clearTimeout.",
+      usage:"Затримки, анімації, відкладене виконання.",
+      examples:[
+        "setTimeout(() => {\n  console.log('Пройшло 1 секунда');\n}, 1000);"
+      ],
+      tips:"Не використовуй для точного часу (можуть бути затримки)."
+    },
+    {
+      name:"setInterval()",
+      group:"Таймери",
+      short:"Виконує функцію багато разів через рівні інтервали.",
+      extra:"Повертає id, який можна зупинити через clearInterval.",
+      usage:"Регулярні оновлення (таймер на екрані, перевірка чогось).",
+      examples:[
+        "const id = setInterval(() => {\n  console.log('Тік');\n}, 1000);\n\n// clearInterval(id); // щоб зупинити"
+      ],
+      tips:"Слідкуй, щоб не забути зупинити інтервал."
+    },
+
+    {
+      name:"JSON.parse()",
+      group:"JSON",
+      short:"Перетворює JSON-текст у об’єкт.",
+      extra:"JSON — це текстовий формат даних, схожий на об’єкти JS.",
+      usage:"Коли отримуєш дані з сервера або з localStorage.",
+      examples:[
+        "const json = '{\"name\":\"Denis\",\"age\":37}';\nconst user = JSON.parse(json);\nconsole.log(user.name); // 'Denis'"
+      ],
+      tips:"Якщо рядок не валідний JSON — буде помилка, використовуй try/catch при потребі."
+    },
+    {
+      name:"JSON.stringify()",
+      group:"JSON",
+      short:"Перетворює об’єкт у JSON-текст.",
+      extra:"Результат — рядок; його можна зберігати або відправляти на сервер.",
+      usage:"Коли треба серіалізувати (упакувати) дані.",
+      examples:[
+        "const user = { name: 'Denis', age: 37 };\nconst json = JSON.stringify(user);\nconsole.log(json);"
+      ],
+      tips:"У JSON не зберігаються функції, тільки дані."
+    },
+    {
+      name:"isNaN()",
+      group:"Перевірки",
+      short:"Перевіряє, чи значення — не число (NaN).",
+      extra:"NaN означає «нечисло», результат невдалих числових операцій.",
+      usage:"Коли перетворюєш текст у число й хочеш перевірити, чи все ок.",
+      examples:[
+        "isNaN(Number('abc')); // true",
+        "isNaN(42); // false"
+      ],
+      tips:"Є також Number.isNaN(), який працює точніше в деяких випадках."
+    },
+    {
+      name:"Promise",
+      group:"Асинхронність",
+      short:"Обʼєкт, який представляє асинхронну операцію (успіх або помилка).",
+      extra:"Promise зручно описує операції, які завершаться пізніше: запити на сервер, таймери, читання файлів.",
+      usage:"Створюється через new Promise(...) або повертається з багатьох API (наприклад, fetch).",
+      examples:[
+        "const p = new Promise((resolve, reject) => {\n  setTimeout(() => resolve('OK'), 1000);\n});\n\np.then(result => {\n  console.log(result); // 'OK'\n});"
+      ],
+      tips:"Зазвичай ти не створюєш проміси вручну, а працюєш з тими, що повертає fetch, бібліотеки тощо."
+    },
+    {
+      name:".then() / .catch()",
+      group:"Асинхронність",
+      short:"Методи для обробки успіху та помилки промісу.",
+      extra:".then викликається, коли проміс успішно виконався, .catch — коли сталася помилка.",
+      usage:"Чіпляються до Promise-обʼєкта для послідовної обробки результатів.",
+      examples:[
+        "fetch('/api/user')\n  .then(response => response.json())\n  .then(data => {\n    console.log('Користувач:', data);\n  })\n  .catch(error => {\n    console.error('Помилка:', error);\n  });"
+      ],
+      tips:"Ланцюжок then/catch часто замінюють на async/await — це більш читабельно."
+    },
+    {
+      name:"async / await",
+      group:"Асинхронність",
+      short:"Синтаксис, що спрощує роботу з Promise (виглядає як звичайний синхронний код).",
+      extra:"Функція з async завжди повертає Promise. У ній можна використовувати await для «очікування» промісу.",
+      usage:"Використовуй async/await з fetch та іншими асинхронними функціями для чистого і зрозумілого коду.",
+      examples:[
+        "async function loadUser() {\n  try {\n    const res = await fetch('/api/user');\n    const data = await res.json();\n    console.log('Користувач:', data);\n  } catch (error) {\n    console.error('Помилка:', error);\n  }\n}\n\nloadUser();"
+      ],
+      tips:"Всередині async-функції будь-який await варто загортати в try/catch, якщо можливі помилки."
+    },
+    {
+      name:"fetch()",
+      group:"Асинхронність",
+      short:"Функція для HTTP-запитів (отримати/відправити дані на сервер).",
+      extra:"Повертає Promise з обʼєктом Response. Потрібно викликати .json(), .text() тощо, щоб дістати дані.",
+      usage:"Використовується для роботи з API (бекендом, сервісами, JSON-даними).",
+      examples:[
+        "async function loadPosts() {\n  const res = await fetch('https://jsonplaceholder.typicode.com/posts');\n  const posts = await res.json();\n  console.log(posts);\n}\n\nloadPosts();"
+      ],
+      tips:"Не забувай обробляти помилки (try/catch) і перевіряти res.ok, щоб переконатися, що запит успішний."
+    },
+    {
+      name:"localStorage",
+      group:"Зберігання даних",
+      short:"Сховище в браузері, де можна зберігати дані як текст (ключ → значення).",
+      extra:"Дані в localStorage не зникають після перезавантаження сторінки або закриття браузера.",
+      usage:"Підходить для збереження налаштувань, теми, простих даних користувача.",
+      examples:[
+        "// записати значення\nlocalStorage.setItem('theme', 'dark');\n\n// прочитати значення\nconst theme = localStorage.getItem('theme');\n\n// видалити\nlocalStorage.removeItem('theme');"
+      ],
+      tips:"Зберігає тільки рядки. Для обʼєктів використовуй JSON.stringify / JSON.parse."
+    },
+    {
+      name:"sessionStorage",
+      group:"Зберігання даних",
+      short:"Як localStorage, але дані живуть тільки до закриття вкладки.",
+      extra:"Після закриття вкладки всі дані в sessionStorage зникають.",
+      usage:"Корисно для тимчасових даних на час сесії (пошукові фільтри, стан форми).",
+      examples:[
+        "sessionStorage.setItem('step', '2');\nconst step = sessionStorage.getItem('step');"
+      ],
+      tips:"Синтаксис той самий, що і в localStorage."
+    }
+  ],
+
+  
+  html: [
+  {
+    name: "<!DOCTYPE html>",
+    group: "Базова структура",
+    short: "Оголошення HTML5 документа.",
+    extra: "Завжди розташовується у верхній частині сторінки, щоб браузер розумів, що це сучасна HTML5-сторінка."
+  },
+  {
+    name: "<html>",
+    group: "Базова структура",
+    short: "Кореневий елемент HTML-документа.",
+    extra: "Містить усі елементи сторінки: <head> і <body>."
+  },
+  {
+    name: "<head>",
+    group: "Базова структура",
+    short: "Метаінформація про документ.",
+    extra: "Тут знаходяться <title>, <meta>, <link>, <script> — усе, що не відображається напряму."
+  },
+  {
+    name: "<body>",
+    group: "Базова структура",
+    short: "Основний вміст сторінки.",
+    extra: "Усе, що бачить користувач: текст, кнопки, зображення, розмітка."
+  },
+  {
+    name: "<header>",
+    group: "Семантичні блоки",
+    short: "Верхня частина сайту (логотип, меню, заголовки)."
+  },
+  {
+    name: "<main>",
+    group: "Семантичні блоки",
+    short: "Основний контент сторінки (лише один <main> на документ)."
+  },
+  {
+    name: "<footer>",
+    group: "Семантичні блоки",
+    short: "Нижня частина сайту — копірайт, контакти, соцмережі."
+  },
+  {
+    name: "<section>",
+    group: "Семантичні блоки",
+    short: "Логічний розділ контенту з власною темою."
+  },
+  {
+    name: "<article>",
+    group: "Семантичні блоки",
+    short: "Самостійний блок (пост, стаття, новина)."
+  },
+  {
+    name: "<nav>",
+    group: "Семантичні блоки",
+    short: "Меню навігації сайту."
+  },
+  {
+    name: "<div>",
+    group: "Контейнер",
+    short: "Блоковий контейнер для групування елементів.",
+    extra: "Не має власного значення — використовується для структурування сторінки."
+  },
+  {
+    name: "<span>",
+    group: "Контейнер",
+    short: "Рядковий контейнер (inline).",
+    extra: "Використовується для стилізації частини тексту або елемента."
+  },
+  {
+    name: "<a href=\"\">",
+    group: "Посилання",
+    short: "Створює клікабельне посилання.",
+    extra: "Може вести на іншу сторінку, email або секцію на цій же сторінці."
+  },
+  {
+    name: "<img src=\"\">",
+    group: "Медіа",
+    short: "Вставляє зображення.",
+    extra: "Атрибути: src (шлях), alt (опис), width / height (розмір)."
+  },
+  {
+    name: "<video>",
+    group: "Медіа",
+    short: "Вставляє відео.",
+    extra: "Атрибути: controls, autoplay, loop, muted, poster."
+  },
+  {
+    name: "<audio>",
+    group: "Медіа",
+    short: "Вставляє аудіо.",
+    extra: "Підтримує атрибути: controls, loop, autoplay."
+  },
+  {
+    name: "<form>",
+    group: "Форми",
+    short: "Створює форму для введення даних.",
+    extra: "Містить <input>, <label>, <textarea>, <button>."
+  },
+  {
+    name: "<input>",
+    group: "Форми",
+    short: "Поле вводу даних.",
+    extra: "Тип визначається через атрибут type (text, password, email, checkbox, radio)."
+  },
+  {
+    name: "<button>",
+    group: "Форми",
+    short: "Кнопка для відправки або взаємодії."
+  },
+  {
+    name: "<label>",
+    group: "Форми",
+    short: "Підпис для поля вводу, зʼєднаний через атрибут for."
+  },
+  {
+    name: "<ul> / <ol> / <li>",
+    group: "Списки",
+    short: "Ненумерований / нумерований список і елементи списку."
+  },
+  {
+    name: "<table>",
+    group: "Таблиці",
+    short: "Створює таблицю.",
+    extra: "Всередині: <tr> (рядок), <td> (комірка), <th> (заголовок)."
+  },
+  {
+    name: "<meta>",
+    group: "Head",
+    short: "Метаінформація про сторінку.",
+    extra: "Приклад: <meta charset=\"UTF-8\"> або <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">."
+  },
+  {
+    name: "<title>",
+    group: "Head",
+    short: "Назва сторінки (відображається на вкладці браузера)."
+  },
+  {
+    name: "<link>",
+    group: "Head",
+    short: "Підключає зовнішні файли — CSS, іконки тощо."
+  },
+  {
+    name: "<script>",
+    group: "Head / Body",
+    short: "Підключає JavaScript код.",
+    extra: "Може бути зовнішнім (через src) або вбудованим у документ."
+  },
+  {
+    name: "<canvas>",
+    group: "HTML5 API",
+    short: "Полотно для малювання 2D або 3D-графіки за допомогою JS."
+  },
+  {
+    name: "<template>",
+    group: "HTML5 API",
+    short: "Шаблон контенту, який не відображається одразу."
+  },
+  {
+    name: "<details> / <summary>",
+    group: "HTML5 API",
+    short: "Створює розкривний блок (деталі, FAQ)."
+  }
+
+  ],
+
+  css: [
+    {name:"color", group:"Текст", short:"Колір тексту."},
+    {name:"background-color", group:"Фон", short:"Колір фону елемента."},
+    {name:"font-size", group:"Текст", short:"Розмір шрифту."},
+    {name:"margin", group:"Відступи", short:"Зовнішні відступи."},
+    {name:"padding", group:"Відступи", short:"Внутрішні відступи."},
+    {name:"border", group:"Рамка", short:"Рамка навколо елемента."},
+    {name:"border-radius", group:"Рамка", short:"Заокруглення кутів."},
+    {name:"display:flex", group:"Flexbox", short:"Робить контейнер flex."},
+    {name:"justify-content", group:"Flexbox", short:"Горизонтальне вирівнювання."},
+    {name:"align-items", group:"Flexbox", short:"Вертикальне вирівнювання."},
+    {name:"gap", group:"Flexbox", short:"Відстань між елементами."},
+    {name:"position", group:"Позиціонування", short:"Тип позиції елемента."},
+    {name:"box-shadow", group:"Візуальне", short:"Тінь навколо елемента."},
+    {name:"transition", group:"Анімація", short:"Плавна зміна властивостей."},
+    {
+      name:"display: block",
+      group:"Відображення",
+      short:"Елемент займає весь рядок (типовий для div, p, h1...)."
+    },
+    {
+      name:"display: inline",
+      group:"Відображення",
+      short:"Елемент у рядку, не переносить інші (span, a...)."
+    },
+    {
+      name:"display: inline-block",
+      group:"Відображення",
+      short:"Як inline, але можна задавати width/height."
+    },
+    {
+      name:"display: grid",
+      group:"Grid",
+      short:"Вмикає grid-комірки (сітку) для побудови макета."
+    },
+    {
+      name:"grid-template-columns",
+      group:"Grid",
+      short:"Описує, скільки й яких колонок у grid (1fr 1fr 1fr)."
+    },
+    {
+      name:"max-width",
+      group:"Розміри",
+      short:"Максимальна ширина елемента (часто ставлять 1200px для контейнерів)."
+    },
+    {
+      name:"width: 100%",
+      group:"Розміри",
+      short:"Елемент займає всю доступну ширину батька."
+    },
+    {
+      name:"height: 100vh",
+      group:"Розміри",
+      short:"Висота дорівнює висоті вікна браузера."
+    },
+    {
+      name:"overflow: hidden",
+      group:"Прокрутка",
+      short:"Обрізає те, що виходить за межі блоку."
+    },
+    {
+      name:"overflow: auto",
+      group:"Прокрутка",
+      short:"Додає скрол, якщо вміст не влазить."
+    },
+    {
+      name:"flex-wrap",
+      group:"Flexbox",
+      short:"Дозволяє елементам переноситися на новий рядок."
+    },
+    {
+      name:"@media",
+      group:"Media",
+      short:"Медіа-запити для адаптивної верстки (різні стилі для мобілки/десктопа)."
+    },
+    {
+      name:":hover",
+      group:"Селектори",
+      short:"Стан елемента при наведенні мишки."
+    },
+    {
+      name:"box-sizing: border-box",
+      group:"Бокс-модель",
+      short:"Робить так, щоб width/height включали padding і border (зручніше верстати)."
+    }
+  ]
+};
+
+let currentCat = "js";
+let activeName = null;
+
+const termsEl = document.getElementById("terms");
+const emptyEl = document.getElementById("empty");
+const tabs = document.querySelectorAll(".tab");
+const searchInput = document.getElementById("search");
+const sectionTitle = document.getElementById("sectionTitle");
+
+const detailPlaceholder = document.getElementById("detailPlaceholder");
+const detailContent = document.getElementById("detailContent");
+const detailName = document.getElementById("detailName");
+const detailGroup = document.getElementById("detailGroup");
+const detailShort = document.getElementById("detailShort");
+const detailExtraWrap = document.getElementById("detailExtraWrap");
+const detailExtra = document.getElementById("detailExtra");
+const detailUsageWrap = document.getElementById("detailUsageWrap");
+const detailUsage = document.getElementById("detailUsage");
+const detailExamplesWrap = document.getElementById("detailExamplesWrap");
+const detailExamples = document.getElementById("detailExamples");
+const detailTipsWrap = document.getElementById("detailTipsWrap");
+const detailTips = document.getElementById("detailTips");
+
+function render(){
+  const list = DICTIONARY[currentCat] || [];
+  const q = searchInput.value.toLowerCase().trim();
+
+  const filtered = q
+    ? list.filter(item =>
+        item.name.toLowerCase().includes(q) ||
+        (item.short || "").toLowerCase().includes(q)
+      )
+    : list;
+
+  termsEl.innerHTML = "";
+
+  if (!filtered.length) {
+    emptyEl.style.display = "block";
+    return;
+  }
+  emptyEl.style.display = "none";
+
+  const byGroup = {};
+  filtered.forEach(item => {
+    if (!byGroup[item.group]) byGroup[item.group] = [];
+    byGroup[item.group].push(item);
+  });
+
+  Object.keys(byGroup).forEach(group => {
+    const h = document.createElement("div");
+    h.className = "group-title";
+    h.textContent = group;
+    termsEl.appendChild(h);
+
+    byGroup[group].forEach(item => {
+      const div = document.createElement("div");
+      div.className = "term";
+      if (item.name === activeName) div.classList.add("active");
+      div.dataset.name = item.name;
+      div.innerHTML = `
+        <div class="term-name">${item.name}</div>
+        <div class="term-desc">${item.short || ""}</div>
+      `;
+      div.addEventListener("click", () => {
+        activeName = item.name;
+        showDetails(item);
+        highlightActive();
+      });
+      termsEl.appendChild(div);
+    });
+  });
+
+  if (!activeName && filtered.length > 0) {
+    activeName = filtered[0].name;
+    showDetails(filtered[0]);
+    highlightActive();
+  }
+}
+
+function highlightActive(){
+  document.querySelectorAll(".term").forEach(t => {
+    if (t.dataset.name === activeName) t.classList.add("active");
+    else t.classList.remove("active");
+  });
+}
+
+function showDetails(item){
+  if (!item) return;
+
+  detailPlaceholder.style.display = "none";
+  detailContent.style.display = "block";
+
+  // перезапускаємо анімацію кожен раз
+  detailContent.classList.remove("detail-anim");
+  void detailContent.offsetWidth; // хак, щоб браузер “скинув” анімацію
+  detailContent.classList.add("detail-anim");
+
+  detailName.textContent = item.name;
+  detailGroup.textContent = item.group || "";
+  detailShort.textContent = item.short || "";
+
+  if (currentCat === "js") {
+    if (item.extra) {
+      detailExtraWrap.style.display = "block";
+      detailExtra.textContent = item.extra;
+    } else detailExtraWrap.style.display = "none";
+
+    if (item.usage) {
+      detailUsageWrap.style.display = "block";
+      detailUsage.textContent = item.usage;
+    } else detailUsageWrap.style.display = "none";
+
+    if (item.tips) {
+      detailTipsWrap.style.display = "block";
+      detailTips.textContent = item.tips;
+    } else detailTipsWrap.style.display = "none";
+
+    detailExamples.innerHTML = "";
+    if (item.examples && item.examples.length) {
+      detailExamplesWrap.style.display = "block";
+      item.examples.forEach(code => {
+        const pre = document.createElement("pre");
+        pre.className = "code-block";
+        pre.textContent = code;
+        detailExamples.appendChild(pre);
+      });
+    } else {
+      detailExamplesWrap.style.display = "none";
+    }
+  } else {
+    detailExtraWrap.style.display = "none";
+    detailUsageWrap.style.display = "none";
+    detailTipsWrap.style.display = "none";
+    detailExamplesWrap.style.display = "none";
+  }
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentCat = tab.dataset.cat;
+    activeName = null;
+
+    if (currentCat === "js") {
+      sectionTitle.textContent = "JavaScript — основні блоки";
+      searchInput.placeholder = "Пошук по JS (наприклад: const, map, alert)";
+    } else if (currentCat === "html") {
+      sectionTitle.textContent = "HTML — теги та атрибути";
+      searchInput.placeholder = "Пошук по HTML (наприклад: <div>, img, href)";
+    } else {
+      sectionTitle.textContent = "CSS — властивості та верстка";
+      searchInput.placeholder = "Пошук по CSS (наприклад: flex, color, margin)";
+    }
+
+    render();
+  });
+});
+
+searchInput.addEventListener("input", () => {
+  activeName = null;
+  render();
+});
+
+render();
+</script>
+</div>
+</body>
+</html>
